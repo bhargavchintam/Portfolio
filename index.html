@@ -2214,6 +2214,12 @@
                     <div class="oss-prs"><span class="oss-state merged">Merged</span><a href="https://github.com/llm-d/llm-d-benchmark/pull/2149" target="_blank" rel="noopener noreferrer">#2149</a></div>
                 </article>
                 <article class="oss-card">
+                    <a class="oss-repo" href="https://github.com/llm-d/llm-d-router/pulls?q=is%3Apr+author%3Abhargavchintam" target="_blank" rel="noopener noreferrer">llm-d/llm-d-router</a>
+                    <p>Two load-balancing bugs I found in the Endpoint Picker, each fixed with a test that fails without the fix. Merged: #4746 makes the datastore release every endpoint it clears, so a pod added while its InferencePool was being deleted is no longer left out of routing until the EPP restarts; the leak showed up in 99 of 100 runs before the fix and none after (fixes #4745). In review: #4744 stops the latency-observation scorer from letting an under-observed endpoint's optimistic floor set the score range when exploration is on, so that endpoint's share of 10,000 requests falls from 54.6% to 5.0% at the default rate (fixes #4743).</p>
+                    <div class="oss-prs"><span class="oss-state merged">Merged</span><a href="https://github.com/llm-d/llm-d-router/pull/4746" target="_blank" rel="noopener noreferrer">#4746</a></div>
+                    <div class="oss-prs"><span class="oss-state review">In review</span><a href="https://github.com/llm-d/llm-d-router/pull/4744" target="_blank" rel="noopener noreferrer">#4744</a></div>
+                </article>
+                <article class="oss-card">
                     <a class="oss-repo" href="https://github.com/nf-core/modules/pull/13483" target="_blank" rel="noopener noreferrer">nf-core/modules</a>
                     <p><code>utils_nfcore_pipeline</code> keeps trailing zeros in software versions, so <code>samtools: 1.20</code> no longer turns into <code>1.2</code>.</p>
                     <div class="oss-prs"><span class="oss-state merged">Merged</span><a href="https://github.com/nf-core/modules/pull/13483" target="_blank" rel="noopener noreferrer">#13483</a></div>
@@ -2287,11 +2293,6 @@
                     <div class="oss-prs"><span class="oss-state review">In review</span><a href="https://github.com/NVIDIA/nccl/pull/2652" target="_blank" rel="noopener noreferrer">#2652</a><a href="https://github.com/NVIDIA/nccl/pull/2661" target="_blank" rel="noopener noreferrer">#2661</a><a href="https://github.com/NVIDIA/nccl/pull/2662" target="_blank" rel="noopener noreferrer">#2662</a><a href="https://github.com/NVIDIA/nccl/pull/2664" target="_blank" rel="noopener noreferrer">#2664</a><a href="https://github.com/NVIDIA/nccl/pull/2665" target="_blank" rel="noopener noreferrer">#2665</a><a href="https://github.com/NVIDIA/nccl/pull/2666" target="_blank" rel="noopener noreferrer">#2666</a><a href="https://github.com/NVIDIA/nccl/pull/2668" target="_blank" rel="noopener noreferrer">#2668</a></div>
                 </article>
                 <article class="oss-card">
-                    <a class="oss-repo" href="https://github.com/llm-d/llm-d-router/pulls?q=is%3Apr+author%3Abhargavchintam" target="_blank" rel="noopener noreferrer">llm-d/llm-d-router</a>
-                    <p>Two load-balancing bugs I found in the Endpoint Picker, each fixed with a test that fails without the fix. #4744 stops the latency-observation scorer from letting an under-observed endpoint's optimistic floor set the score range when exploration is on, so that endpoint's share of 10,000 requests falls from 54.6% to 5.0% at the default rate (fixes #4743). #4746 makes the datastore release every endpoint it clears, so a pod added while its InferencePool was being deleted is no longer left out of routing until the EPP restarts; the leak showed up in 99 of 100 runs before the fix and none after (fixes #4745).</p>
-                    <div class="oss-prs"><span class="oss-state review">In review</span><a href="https://github.com/llm-d/llm-d-router/pull/4744" target="_blank" rel="noopener noreferrer">#4744</a><a href="https://github.com/llm-d/llm-d-router/pull/4746" target="_blank" rel="noopener noreferrer">#4746</a></div>
-                </article>
-                <article class="oss-card">
                     <a class="oss-repo" href="https://github.com/kubernetes-sigs/gateway-api-inference-extension/pull/3096" target="_blank" rel="noopener noreferrer">kubernetes-sigs/gateway-api-inference-extension</a>
                     <p>A bug I found in the lightweight endpoint picker, the reference picker the conformance tests use. It now answers request and response trailers, so a request whose body ends with trailers is routed instead of waiting with no reply, and gRPC responses get their trailers through (fixes #3095).</p>
                     <div class="oss-prs"><span class="oss-state review">In review</span><a href="https://github.com/kubernetes-sigs/gateway-api-inference-extension/pull/3096" target="_blank" rel="noopener noreferrer">#3096</a></div>
@@ -2330,7 +2331,7 @@
                 </article>
             </div>
         </div>
-        <p class="oss-note fade-in">Statuses as of November 29, 2026.</p>
+        <p class="oss-note fade-in">Statuses as of November 30, 2026.</p>
     </div>
 </section>
 
