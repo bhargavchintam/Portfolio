@@ -2299,6 +2299,11 @@
                     <div class="oss-prs"><span class="oss-state review">In review</span><a href="https://github.com/NVIDIA/cutlass/pull/3919" target="_blank" rel="noopener noreferrer">#3919</a><a href="https://github.com/NVIDIA/cutlass/pull/3926" target="_blank" rel="noopener noreferrer">#3926</a></div>
                 </article>
                 <article class="oss-card">
+                    <a class="oss-repo" href="https://github.com/NVIDIA/Megatron-LM/pull/9963" target="_blank" rel="noopener noreferrer">NVIDIA/Megatron-LM</a>
+                    <p>A bug I found in MoE load balancing. With token dropping and padding, the aux-loss-free expert bias was counted after the drop, so every expert looked equally loaded and the bias never moved. It now counts the router's choices before dropping; in a 500-step H100 run with drop-and-pad, the busiest expert went from 4.76x to 1.15x the mean load and dropped routes from 48.5% to 7.5% (fixes #9962).</p>
+                    <div class="oss-prs"><span class="oss-state review">In review</span><a href="https://github.com/NVIDIA/Megatron-LM/pull/9963" target="_blank" rel="noopener noreferrer">#9963</a></div>
+                </article>
+                <article class="oss-card">
                     <a class="oss-repo" href="https://github.com/kubernetes-sigs/gateway-api-inference-extension/pull/3096" target="_blank" rel="noopener noreferrer">kubernetes-sigs/gateway-api-inference-extension</a>
                     <p>A bug I found in the lightweight endpoint picker, the reference picker the conformance tests use. It now answers request and response trailers, so a request whose body ends with trailers is routed instead of waiting with no reply, and gRPC responses get their trailers through (fixes #3095).</p>
                     <div class="oss-prs"><span class="oss-state review">In review</span><a href="https://github.com/kubernetes-sigs/gateway-api-inference-extension/pull/3096" target="_blank" rel="noopener noreferrer">#3096</a></div>
