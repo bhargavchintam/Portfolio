@@ -2215,8 +2215,8 @@
                 </article>
                 <article class="oss-card">
                     <a class="oss-repo" href="https://github.com/llm-d/llm-d-router/pulls?q=is%3Apr+author%3Abhargavchintam" target="_blank" rel="noopener noreferrer">llm-d/llm-d-router</a>
-                    <p>Three load-balancing bugs I found in the Endpoint Picker, each fixed with a test that fails without the fix, all three merged. #4746 makes the datastore release every endpoint it clears, so a pod added while its InferencePool was being deleted is no longer left out of routing until the EPP restarts; the leak showed up in 99 of 100 runs before the fix and none after (fixes #4745). #4744 stops the latency-observation scorer from letting an under-observed endpoint's optimistic floor set the score range when exploration is on, so that endpoint's share of 10,000 requests falls from 54.6% to 5.0% at the default rate (fixes #4743). #4748 makes the no-hit-lru scorer keep each prefill/decode stage's cache verdict separate instead of letting the last stage decide for both, so when only the prefill pool has the prompt's prefix, 12 decode stages spread 3 to each of 4 decode pods rather than all landing on one (fixes #4747).</p>
-                    <div class="oss-prs"><span class="oss-state merged">Merged</span><a href="https://github.com/llm-d/llm-d-router/pull/4746" target="_blank" rel="noopener noreferrer">#4746</a><a href="https://github.com/llm-d/llm-d-router/pull/4744" target="_blank" rel="noopener noreferrer">#4744</a><a href="https://github.com/llm-d/llm-d-router/pull/4748" target="_blank" rel="noopener noreferrer">#4748</a></div>
+                    <p>Three load-balancing bugs I found in the Endpoint Picker and a missing startup warning, each fixed with a test that fails without the fix, all four merged. #4746 makes the datastore release every endpoint it clears, so a pod added while its InferencePool was being deleted is no longer left out of routing until the EPP restarts; the leak showed up in 99 of 100 runs before the fix and none after (fixes #4745). #4744 stops the latency-observation scorer from letting an under-observed endpoint's optimistic floor set the score range when exploration is on, so that endpoint's share of 10,000 requests falls from 54.6% to 5.0% at the default rate (fixes #4743). #4748 makes the no-hit-lru scorer keep each prefill/decode stage's cache verdict separate instead of letting the last stage decide for both, so when only the prefill pool has the prompt's prefix, 12 decode stages spread 3 to each of 4 decode pods rather than all landing on one (fixes #4747). #4750 makes the EPP warn at startup when a metrics source is set to poll more slowly than the staleness threshold, which used to pass silently; in a test with four idle pods polled once a second, the default filter kept only the last pod polled at 80 of 100 instants (fixes #4749).</p>
+                    <div class="oss-prs"><span class="oss-state merged">Merged</span><a href="https://github.com/llm-d/llm-d-router/pull/4746" target="_blank" rel="noopener noreferrer">#4746</a><a href="https://github.com/llm-d/llm-d-router/pull/4744" target="_blank" rel="noopener noreferrer">#4744</a><a href="https://github.com/llm-d/llm-d-router/pull/4748" target="_blank" rel="noopener noreferrer">#4748</a><a href="https://github.com/llm-d/llm-d-router/pull/4750" target="_blank" rel="noopener noreferrer">#4750</a></div>
                 </article>
                 <article class="oss-card">
                     <a class="oss-repo" href="https://github.com/llm-d-incubation/py-inference-scheduler/pull/92" target="_blank" rel="noopener noreferrer">llm-d-incubation/py-inference-scheduler</a>
@@ -2337,7 +2337,7 @@
                 </article>
             </div>
         </div>
-        <p class="oss-note fade-in">Statuses as of December 5, 2026.</p>
+        <p class="oss-note fade-in">Statuses as of December 7, 2026.</p>
     </div>
 </section>
 
