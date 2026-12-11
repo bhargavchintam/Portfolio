@@ -2283,13 +2283,6 @@
             <h3 class="oss-group-title">In review</h3>
             <div class="oss-grid">
                 <article class="oss-card">
-                    <a class="oss-repo" href="https://github.com/triton-lang/triton/pulls?q=is%3Apr+author%3Abhargavchintam" target="_blank" rel="noopener noreferrer">triton-lang/triton</a>
-                    <p>Bugs on Blackwell from my B200 test sweeps. In review: 8-bit dots with 8-element rows that fail to compile. Wrong <code>tl.dot</code> results for a transposed operand above 256, which I reported with a reproducer and diagnosis, were fixed upstream in #12864, a maintainer's fix that thanks me for both. Two earlier sweep bugs were also fixed upstream, and two more are reported.</p>
-                    <div class="oss-prs"><span class="oss-state review">In review</span><a href="https://github.com/triton-lang/triton/pull/12674" target="_blank" rel="noopener noreferrer">#12674</a></div>
-                    <div class="oss-prs"><span class="oss-state issue">Reported</span><a href="https://github.com/triton-lang/triton/issues/12675" target="_blank" rel="noopener noreferrer">#12675</a><a href="https://github.com/triton-lang/triton/issues/12678" target="_blank" rel="noopener noreferrer">#12678</a></div>
-                    <div class="oss-prs"><span class="oss-state issue">Fixed upstream</span><a href="https://github.com/triton-lang/triton/issues/12671" target="_blank" rel="noopener noreferrer">#12671</a><a href="https://github.com/triton-lang/triton/issues/12606" target="_blank" rel="noopener noreferrer">#12606</a><a href="https://github.com/triton-lang/triton/issues/12607" target="_blank" rel="noopener noreferrer">#12607</a></div>
-                </article>
-                <article class="oss-card">
                     <a class="oss-repo" href="https://github.com/flashinfer-ai/flashinfer/pulls?q=is%3Apr+author%3Abhargavchintam" target="_blank" rel="noopener noreferrer">flashinfer-ai/flashinfer</a>
                     <p>Three bugs I found. #9839: CUDA RMSNorm now uses 64-bit row offsets, so tensors past <code>2**32</code> elements no longer get wrong rows (fixes #9838). #9841: <code>LogitsPipe</code> accepts the int64 per-row <code>top_k</code> tensors that the sampling API already takes (fixes #9840). Both were tested on a B200 and an H200. #9867: the sampling calls refuse a per-row tensor that is not on the GPU of the input with a clear error, where it used to end in a CUDA illegal memory access (fixes #9866); tested on an RTX PRO 6000.</p>
                     <div class="oss-prs"><span class="oss-state review">In review</span><a href="https://github.com/flashinfer-ai/flashinfer/pull/9839" target="_blank" rel="noopener noreferrer">#9839</a><a href="https://github.com/flashinfer-ai/flashinfer/pull/9841" target="_blank" rel="noopener noreferrer">#9841</a><a href="https://github.com/flashinfer-ai/flashinfer/pull/9867" target="_blank" rel="noopener noreferrer">#9867</a></div>
@@ -2331,6 +2324,12 @@
             <h3 class="oss-group-title">Issue reports</h3>
             <div class="oss-grid">
                 <article class="oss-card">
+                    <a class="oss-repo" href="https://github.com/triton-lang/triton/issues?q=is%3Aissue+author%3Abhargavchintam" target="_blank" rel="noopener noreferrer">triton-lang/triton</a>
+                    <p>Six bugs on Blackwell that I found with my B200 test sweeps. Five are now fixed upstream: wrong <code>tl.dot</code> results for a transposed operand above 256, where the maintainer's fix, #12864, thanks me for the reproducer and diagnosis; two <code>tl.dot</code> compile errors; and two earlier ones in reductions and sorting. Still open: wrong <code>tl.dot_scaled</code> results on more than one CTA.</p>
+                    <div class="oss-prs"><span class="oss-state issue">Reported</span><a href="https://github.com/triton-lang/triton/issues/12675" target="_blank" rel="noopener noreferrer">#12675</a></div>
+                    <div class="oss-prs"><span class="oss-state issue">Fixed upstream</span><a href="https://github.com/triton-lang/triton/issues/12671" target="_blank" rel="noopener noreferrer">#12671</a><a href="https://github.com/triton-lang/triton/issues/12673" target="_blank" rel="noopener noreferrer">#12673</a><a href="https://github.com/triton-lang/triton/issues/12678" target="_blank" rel="noopener noreferrer">#12678</a><a href="https://github.com/triton-lang/triton/issues/12606" target="_blank" rel="noopener noreferrer">#12606</a><a href="https://github.com/triton-lang/triton/issues/12607" target="_blank" rel="noopener noreferrer">#12607</a></div>
+                </article>
+                <article class="oss-card">
                     <a class="oss-repo" href="https://github.com/NVIDIA-NeMo/Curator/issues/2285" target="_blank" rel="noopener noreferrer">NVIDIA-NeMo/Curator</a>
                     <p>Showed that the fuzzy-dedup tuning guidance for <code>num_bands</code> and <code>minhashes_per_band</code> was inverted under MinHash-LSH banding. The maintainers fixed the docs.</p>
                     <div class="oss-prs"><span class="oss-state issue">Reported</span><a href="https://github.com/NVIDIA-NeMo/Curator/issues/2285" target="_blank" rel="noopener noreferrer">#2285</a></div>
@@ -2343,7 +2342,7 @@
                 </article>
             </div>
         </div>
-        <p class="oss-note fade-in">Statuses as of December 8, 2026.</p>
+        <p class="oss-note fade-in">Statuses as of December 10, 2026.</p>
     </div>
 </section>
 
