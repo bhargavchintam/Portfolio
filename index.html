@@ -2298,6 +2298,11 @@
                     <div class="oss-prs"><span class="oss-state review">In review</span><a href="https://github.com/NVIDIA/Megatron-LM/pull/9963" target="_blank" rel="noopener noreferrer">#9963</a></div>
                 </article>
                 <article class="oss-card">
+                    <a class="oss-repo" href="https://github.com/deepspeedai/DeepSpeed/pull/9283" target="_blank" rel="noopener noreferrer">deepspeedai/DeepSpeed</a>
+                    <p>A bug I found in ZeRO-3. It reduced a leaf module's gradients from a backward hook that PyTorch runs too early when no positional input requires grad, and never when the module returns a dict or a list. Expert-only fine-tuning of the default MoE leaf blocks (Mixtral, Qwen2-MoE and Qwen3-MoE) then failed with a size mismatch, or the leaf's weights did not train. It now reduces after the module's backward in each case (fixes #9280).</p>
+                    <div class="oss-prs"><span class="oss-state review">In review</span><a href="https://github.com/deepspeedai/DeepSpeed/pull/9283" target="_blank" rel="noopener noreferrer">#9283</a></div>
+                </article>
+                <article class="oss-card">
                     <a class="oss-repo" href="https://gitlab.kitware.com/vtk/vtk/-/merge_requests/14159" target="_blank" rel="noopener noreferrer">Kitware/VTK</a>
                     <p>A bug I found in the visualization toolkit that 3D Slicer and ParaView build on. Since VTK 9.6, when a callback removed an observer, for example itself, the same event could call another observer twice or run forever. Now each observer is called once (fixes #20268).</p>
                     <div class="oss-prs"><span class="oss-state review">In review</span><a href="https://gitlab.kitware.com/vtk/vtk/-/merge_requests/14159" target="_blank" rel="noopener noreferrer">!14159</a></div>
