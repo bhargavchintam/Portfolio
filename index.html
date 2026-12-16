@@ -2268,6 +2268,12 @@
                     <div class="oss-prs"><span class="oss-state review">In review</span><a href="https://github.com/NVIDIA/TransformerEngine/pull/3790" target="_blank" rel="noopener noreferrer">#3790</a></div>
                 </article>
                 <article class="oss-card">
+                    <a class="oss-repo" href="https://github.com/NVIDIA/Megatron-LM/pulls?q=is%3Apr+author%3Abhargavchintam" target="_blank" rel="noopener noreferrer">NVIDIA/Megatron-LM</a>
+                    <p>A bug I found in MoE load balancing. With token dropping and padding, the aux-loss-free expert bias was counted after the drop, so every expert looked equally loaded and the bias never moved. Merged: #10464 fixes it in Flextron's soft-mask router, where the review of my first PR turned up the same bug (fixes #10462). In review: #9963 fixes the main router, which now counts its choices before dropping; in a 500-step H100 run with drop-and-pad, the busiest expert went from 4.76x to 1.15x the mean load and dropped routes from 48.5% to 7.5% (fixes #9962).</p>
+                    <div class="oss-prs"><span class="oss-state merged">Merged</span><a href="https://github.com/NVIDIA/Megatron-LM/pull/10464" target="_blank" rel="noopener noreferrer">#10464</a></div>
+                    <div class="oss-prs"><span class="oss-state review">In review</span><a href="https://github.com/NVIDIA/Megatron-LM/pull/9963" target="_blank" rel="noopener noreferrer">#9963</a></div>
+                </article>
+                <article class="oss-card">
                     <a class="oss-repo" href="https://gitlab.kitware.com/vtk/vtk/-/merge_requests/14159" target="_blank" rel="noopener noreferrer">Kitware/VTK</a>
                     <p>A bug I found in the visualization toolkit that 3D Slicer and ParaView build on. Since VTK 9.6, when a callback removed an observer, for example itself, the same event could call another observer twice or run forever. Now each observer is called once (fixes #20268).</p>
                     <div class="oss-prs"><span class="oss-state merged">Merged</span><a href="https://gitlab.kitware.com/vtk/vtk/-/merge_requests/14159" target="_blank" rel="noopener noreferrer">!14159</a></div>
@@ -2296,11 +2302,6 @@
                     <a class="oss-repo" href="https://github.com/NVIDIA/cutlass/pulls?q=is%3Apr+author%3Abhargavchintam" target="_blank" rel="noopener noreferrer">NVIDIA/cutlass</a>
                     <p>Two bugs I found in the CuTe DSL examples. The MoE <code>grouped_mm</code> examples for Blackwell now generate expert offsets on 16-byte boundaries where tokens are the stride-1 mode, so TMA no longer reads or writes an expert shifted or faults on its copy (fixes #3918). The RMSNorm example now uses 64-bit tile offsets, so tensors past <code>2**31</code> elements no longer hit an illegal memory access or leave rows unwritten (fixes #3925). Both were tested on a B200.</p>
                     <div class="oss-prs"><span class="oss-state review">In review</span><a href="https://github.com/NVIDIA/cutlass/pull/3919" target="_blank" rel="noopener noreferrer">#3919</a><a href="https://github.com/NVIDIA/cutlass/pull/3926" target="_blank" rel="noopener noreferrer">#3926</a></div>
-                </article>
-                <article class="oss-card">
-                    <a class="oss-repo" href="https://github.com/NVIDIA/Megatron-LM/pull/9963" target="_blank" rel="noopener noreferrer">NVIDIA/Megatron-LM</a>
-                    <p>A bug I found in MoE load balancing. With token dropping and padding, the aux-loss-free expert bias was counted after the drop, so every expert looked equally loaded and the bias never moved. It now counts the router's choices before dropping; in a 500-step H100 run with drop-and-pad, the busiest expert went from 4.76x to 1.15x the mean load and dropped routes from 48.5% to 7.5% (fixes #9962).</p>
-                    <div class="oss-prs"><span class="oss-state review">In review</span><a href="https://github.com/NVIDIA/Megatron-LM/pull/9963" target="_blank" rel="noopener noreferrer">#9963</a></div>
                 </article>
                 <article class="oss-card">
                     <a class="oss-repo" href="https://github.com/deepspeedai/DeepSpeed/pull/9283" target="_blank" rel="noopener noreferrer">deepspeedai/DeepSpeed</a>
@@ -2352,7 +2353,7 @@
                 </article>
             </div>
         </div>
-        <p class="oss-note fade-in">Statuses as of December 15, 2026.</p>
+        <p class="oss-note fade-in">Statuses as of December 16, 2026.</p>
     </div>
 </section>
 
