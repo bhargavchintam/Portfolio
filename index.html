@@ -2274,6 +2274,13 @@
                     <div class="oss-prs"><span class="oss-state review">In review</span><a href="https://github.com/NVIDIA/Megatron-LM/pull/9963" target="_blank" rel="noopener noreferrer">#9963</a></div>
                 </article>
                 <article class="oss-card">
+                    <a class="oss-repo" href="https://github.com/pytorch/pytorch/pulls?q=is%3Apr+author%3Abhargavchintam" target="_blank" rel="noopener noreferrer">pytorch/pytorch</a>
+                    <p>Three bugs I found and reported. Merged (#206327): <code>torch.matmul(vector, matrix, out=o)</code> no longer resizes a correctly shaped <code>o</code> or writes outside a strided one (fixes #206219). In review (#206326): <code>reflection_pad1d</code> and <code>reflection_pad3d</code> now have a deterministic CUDA backward, so <code>torch.stft</code> backward runs under <code>use_deterministic_algorithms</code> (fixes #206255); its gather kernels were faster than the old atomic ones in all 17 shapes measured. Both were tested on an H200. Also reported: <code>torch.fft.ihfftn</code> and <code>ihfft2</code> do not write <code>out</code> when one axis is transformed (#206218).</p>
+                    <div class="oss-prs"><span class="oss-state merged">Merged</span><a href="https://github.com/pytorch/pytorch/pull/206327" target="_blank" rel="noopener noreferrer">#206327</a></div>
+                    <div class="oss-prs"><span class="oss-state review">In review</span><a href="https://github.com/pytorch/pytorch/pull/206326" target="_blank" rel="noopener noreferrer">#206326</a></div>
+                    <div class="oss-prs"><span class="oss-state issue">Reported</span><a href="https://github.com/pytorch/pytorch/issues/206218" target="_blank" rel="noopener noreferrer">#206218</a><a href="https://github.com/pytorch/pytorch/issues/206219" target="_blank" rel="noopener noreferrer">#206219</a><a href="https://github.com/pytorch/pytorch/issues/206255" target="_blank" rel="noopener noreferrer">#206255</a></div>
+                </article>
+                <article class="oss-card">
                     <a class="oss-repo" href="https://gitlab.kitware.com/vtk/vtk/-/merge_requests/14159" target="_blank" rel="noopener noreferrer">Kitware/VTK</a>
                     <p>A bug I found in the visualization toolkit that 3D Slicer and ParaView build on. Since VTK 9.6, when a callback removed an observer, for example itself, the same event could call another observer twice or run forever. Now each observer is called once (fixes #20268).</p>
                     <div class="oss-prs"><span class="oss-state merged">Merged</span><a href="https://gitlab.kitware.com/vtk/vtk/-/merge_requests/14159" target="_blank" rel="noopener noreferrer">!14159</a></div>
@@ -2318,12 +2325,6 @@
                     <p>Stores emails in lower case and matches them ignoring case (fixes #834).</p>
                     <div class="oss-prs"><span class="oss-state review">In review</span><a href="https://github.com/BristolSTA/uobtheatre-api/pull/1044" target="_blank" rel="noopener noreferrer">#1044</a></div>
                 </article>
-                <article class="oss-card">
-                    <a class="oss-repo" href="https://github.com/pytorch/pytorch/pulls?q=is%3Apr+author%3Abhargavchintam" target="_blank" rel="noopener noreferrer">pytorch/pytorch</a>
-                    <p>Three bugs I found and reported. #206327: <code>torch.matmul(vector, matrix, out=o)</code> no longer resizes a correctly shaped <code>o</code> or writes outside a strided one (fixes #206219). #206326: <code>reflection_pad1d</code> and <code>reflection_pad3d</code> now have a deterministic CUDA backward, so <code>torch.stft</code> backward runs under <code>use_deterministic_algorithms</code> (fixes #206255); its gather kernels were faster than the old atomic ones in all 17 shapes measured. Both were tested on an H200. Also reported: <code>torch.fft.ihfftn</code> and <code>ihfft2</code> do not write <code>out</code> when one axis is transformed (#206218).</p>
-                    <div class="oss-prs"><span class="oss-state review">In review</span><a href="https://github.com/pytorch/pytorch/pull/206327" target="_blank" rel="noopener noreferrer">#206327</a><a href="https://github.com/pytorch/pytorch/pull/206326" target="_blank" rel="noopener noreferrer">#206326</a></div>
-                    <div class="oss-prs"><span class="oss-state issue">Reported</span><a href="https://github.com/pytorch/pytorch/issues/206218" target="_blank" rel="noopener noreferrer">#206218</a><a href="https://github.com/pytorch/pytorch/issues/206219" target="_blank" rel="noopener noreferrer">#206219</a><a href="https://github.com/pytorch/pytorch/issues/206255" target="_blank" rel="noopener noreferrer">#206255</a></div>
-                </article>
             </div>
         </div>
         <div class="oss-group fade-in">
@@ -2348,7 +2349,7 @@
                 </article>
             </div>
         </div>
-        <p class="oss-note fade-in">Statuses as of December 16, 2026.</p>
+        <p class="oss-note fade-in">Statuses as of December 17, 2026.</p>
     </div>
 </section>
 
